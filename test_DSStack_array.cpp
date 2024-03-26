@@ -1,5 +1,6 @@
 #define CATCH_CONFIG_MAIN
 #include "catch2/catch.hpp"
+#include "DSStack_array.h"
 
 // add includes
 
@@ -8,7 +9,7 @@ TEST_CASE("Check that DSStack_array works", "[DSStack_array]")
 {
     // add test cases (create lists and specify what the expected output is)
 
-    REQUIRE(0 + 1 == 1);
+    // REQUIRE(0 + 1 == 1);
     // This creates an error
 }
 

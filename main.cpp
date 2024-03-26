@@ -1,6 +1,7 @@
 //comment for intital commit of git repository clone
 #include <iostream>
 #include <algorithm>
+#include <chrono>
 
 #include "DSList.h"
 #include "DSStack_array.h"
@@ -10,6 +11,7 @@ using namespace std;
 // file names to check are passed on as command line arguments
 int main(int argc, char **argv)
 {
+    auto start = std::chrono::high_resolution_clock::now();
 
     cout << "Checker not implemented!" << endl;
 
