@@ -9,75 +9,81 @@ private:
     // max size of stack
     static const size_t MAX_SIZE = 9999;
     // top index of stack
-    size_t top;
+    int top_index;
     // size of stack (num of elements)
-    size_t size;
+    int sizeOf;
     // array holding templated elements of stack
     type data[MAX_SIZE];
 
 public:
     /// @brief default constructor
-    DSStack_array()
-        : top{-1}, size{top + 1} {};
+    DSStack_array<type>()
+        : top_index{-1}, sizeOf{top_index + 1} {};
 
     /// @brief is stack empty?
     /// @return bool t/f
     bool empty()
     {
-        return top == -1;
+        return top_index == -1;
     }
 
     /// @brief is stack full?
     /// @return bool t/f
     bool full()
     {
-        return top == MAX_SIZE - 1;
+        return top_index == (MAX_SIZE - 1);
     }
 
     /// @brief returns size of stack
     /// @return size of stack
-    size_t size()
+    int size()
     {
-        return size;
+        return sizeOf;
     }
 
     /// @brief return top elememt
     /// @return data at top of stack
     type top()
     {
-        return data[top];
+        return data[top_index];
     }
 
     /// @brief add element to top of stack
     /// @param value what to add to stack
     void push(const type &value)
     {
-        if (top < MAX_SIZE - 1)
-            data[++top] = value;
+        if (!full())
+        {
+            data[++top_index] = value;
+        }
         else
+        {
             throw std::runtime_error("Stack overflow");
+        }
     }
 
     /// @brief remove top element
-    void pop()
+    type pop()
     {
-        if (is_empty()) throw std::runtime_error("Stack empty");
-
-            --top;
+        if (empty())
+            throw std::runtime_error("Stack empty");
+        type tmp = top();
+        --top_index;
+        return tmp;
     }
 
     /// @brief clears entire stack
     void clear()
     {
-        top = -1;
+        top_index = -1;
     }
 
     /// @brief finds and returns index of given value, else returns -1
     /// @param value what to search for
     /// @return index of found value or -1
-    size_t find(const type &value)
+    int find(const type &value)
     {
-        for (size_t i = top; i > -1; i--)
+        for (int i = top_index; i > -1; i--)
         {
             if (data[i] == value)
                 return i;

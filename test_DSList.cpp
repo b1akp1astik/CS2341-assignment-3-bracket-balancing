@@ -17,11 +17,9 @@ TEST_CASE("Check that DSList works", "[DSList]")
     REQUIRE(myStrings2.empty());
     REQUIRE(myIntList.size() == 0);
     REQUIRE(myIntList.find(8) == -1);
-
     myStringList.push_back("hello");
     myStringList.push_front("goodbye");
     myIntList.push_front(7);
-
     REQUIRE_FALSE(myStringList.empty());
     REQUIRE(myStringList.find("hello") == 1);
     REQUIRE(myStringList.pop_front() == "goodbye");
@@ -31,6 +29,22 @@ TEST_CASE("Check that DSList works", "[DSList]")
     REQUIRE_FALSE(myIntList.empty());
     myIntList.clear();
     REQUIRE(myIntList.empty());
+    myIntList.push_front(3);
+    myIntList.push_front(5);
+    myIntList.push_front(1);
+    myIntList.push_back(2);
+    DSList<int> newList = myIntList;
+    REQUIRE(newList.find(5) == 1);
+    REQUIRE(newList.find(2) == 3);
+    REQUIRE(newList.size() == 4);
+    REQUIRE(newList.pop_back() == 2);
+    REQUIRE(newList.pop_front() == 1);
+    REQUIRE(newList.find(1) == -1);
+    REQUIRE(newList.find(5) == 0);
+    REQUIRE(newList.find(3) == 1);
+    newList.clear();
+    REQUIRE(newList.empty());
+    
 
 
 
