@@ -1,4 +1,4 @@
-//valgrind check successful no memory leaks
+// valgrind check successful no memory leaks
 #define CATCH_CONFIG_MAIN
 #include "catch2/catch.hpp"
 #include "DSList.h"
@@ -47,7 +47,7 @@ TEST_CASE("Check that DSList works", "[DSList]")
     REQUIRE(newList.find(3) == 1);
     newList.clear();
     REQUIRE(newList.empty());
-    
+
     // tests DSStack_list
     DSStack_list<int> stack;
     stack.push(1);
@@ -68,13 +68,9 @@ TEST_CASE("Check that DSList works", "[DSList]")
     stack.clear();
     REQUIRE(stack.empty());
 
-
-
-
-
     // REQUIRE(0 + 1 == 1);
     // This creates an error
     // REQUIRE(0 == 1);
 }
 
-// you can run the test using Run CTest in the task bar or by running the tests executable. 
+// you can run the test using Run CTest in the task bar or by running the tests executable.

@@ -1,10 +1,9 @@
-//valgrind check successful no memory leaks
+// valgrind check successful no memory leaks
 #define CATCH_CONFIG_MAIN
 #include "catch2/catch.hpp"
 #include "DSStack_array.h"
 
 // add includes
-
 
 TEST_CASE("Check that DSStack_array works", "[DSStack_array]")
 {
@@ -40,9 +39,8 @@ TEST_CASE("Check that DSStack_array works", "[DSStack_array]")
     REQUIRE(myIntStack.empty());
     REQUIRE(myStringStack.empty());
 
-
     // REQUIRE(0 + 1 == 1);
     // This creates an error
 }
 
-// you can run the test using Run CTest in the task bar or by running the tests executable. 
+// you can run the test using Run CTest in the task bar or by running the tests executable.

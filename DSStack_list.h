@@ -7,10 +7,11 @@ template <typename type>
 class DSStack_list
 {
 private:
-DSList<type> stack;
+    DSList<type> stack;
+
 public:
     /// @brief default constructor
-    DSStack_list<type>(){}  
+    DSStack_list<type>() {}
 
     /// @brief is stack empty?
     /// @return bool t/f
@@ -18,7 +19,6 @@ public:
     {
         return stack.empty();
     }
-
 
     /// @brief returns size of stack
     /// @return size of stack
@@ -45,9 +45,11 @@ public:
     type pop()
     {
         if (empty())
-            {throw std::runtime_error("Stack empty");}
+        {
+            throw std::runtime_error("Stack empty");
+        }
 
-            return stack.pop_front();
+        return stack.pop_front();
     }
 
     /// @brief clears entire stack

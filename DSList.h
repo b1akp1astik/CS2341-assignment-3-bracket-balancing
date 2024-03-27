@@ -32,35 +32,36 @@ public:
     // You need to implement at least:
     // Default constructor
     DSList<Object>()
-    : head{nullptr} {}
+        : head{nullptr} {}
 
     // Rule-of-3
     // copy constructor
     DSList<Object>(const DSList<Object> &rhs)
-    : head{nullptr}
+        : head{nullptr}
     {
-        //check for empty list
-        if(rhs.head == nullptr) return;
+        // check for empty list
+        if (rhs.head == nullptr)
+            return;
 
-        //copy first node
+        // copy first node
         Node *rhs_curr = rhs.head;
         Node *lhs_curr = head = new Node{rhs_curr->data, nullptr};
         rhs_curr = rhs_curr->next;
 
-        //copy rest of list
-        while(rhs_curr != nullptr){
+        // copy rest of list
+        while (rhs_curr != nullptr)
+        {
             lhs_curr = lhs_curr->next = new Node{rhs_curr->data, nullptr};
             rhs_curr = rhs_curr->next;
         }
-
     }
 
     // equals assignment operator
     DSList<Object> &operator=(const DSList<Object> &rhs)
     {
         DSList<Object> copy(rhs); // create a copy of rhs
-        std::swap(*this, copy); // swap this with copy
-        return *this; // return new this and destroy copy
+        std::swap(*this, copy);   // swap this with copy
+        return *this;             // return new this and destroy copy
     }
 
     // destructor
@@ -73,9 +74,10 @@ public:
     size_t size()
     {
         size_t size = 0;
-        Node* current = head;
+        Node *current = head;
 
-        while(current != nullptr){
+        while (current != nullptr)
+        {
             size++;
             current = current->next;
         }
@@ -92,18 +94,22 @@ public:
     // clear the whole list
     void clear()
     {
-        while(!empty()){
+        while (!empty())
+        {
             pop_front();
         }
     }
 
     // find an element with a specific value (and return the position. First element in list is pos 0). Not found returns -1.
-    int find(const Object& value){
+    int find(const Object &value)
+    {
 
-        Node* current = head;
+        Node *current = head;
         int pos = 0;
-        while(current != nullptr){
-            if(current->data == value) return pos;
+        while (current != nullptr)
+        {
+            if (current->data == value)
+                return pos;
             current = current->next;
             pos++;
         }
@@ -111,62 +117,73 @@ public:
     }
 
     // insert at the beginning of the list (push_front).
-    void push_front(const Object& value){
-        Node* n = new Node(value, head);
+    void push_front(const Object &value)
+    {
+        Node *n = new Node(value, head);
         head = n;
     }
 
     // insert at the end of the list (push_back).
-    void push_back(const Object& value){
+    void push_back(const Object &value)
+    {
 
-        if(empty()){
+        if (empty())
+        {
             push_front(value);
             return;
         }
 
-        Node* n = new Node(value, nullptr);
-        
-        Node* current = head;
+        Node *n = new Node(value, nullptr);
 
-        while(current->next != nullptr){
+        Node *current = head;
+
+        while (current->next != nullptr)
+        {
             current = current->next;
         }
         current->next = n;
-        
     }
 
     // remove the first element(pop_front)
-    Object pop_front(){
-        if(empty()) throw std::runtime_error("stack is empty");
+    Object pop_front()
+    {
+        if (empty())
+            throw std::runtime_error("stack is empty");
 
-        Node* tempNode = head;
+        Node *tempNode = head;
         head = head->next;
         Object temp = tempNode->data;
         delete tempNode;
         return temp;
-
     }
 
     // remove the last element (pop_back)
-    Object pop_back(){
-        if(empty()) throw std::runtime_error("stack is empty");
+    Object pop_back()
+    {
+        if (empty())
+            throw std::runtime_error("stack is empty");
 
-        Node* current = head;
-        Node* previous = nullptr;
-        
-        while(current->next != nullptr){
+        Node *current = head;
+        Node *previous = nullptr;
+
+        while (current->next != nullptr)
+        {
             previous = current;
             current = current->next;
         }
-        if(previous == nullptr) head = nullptr;
-        else previous->next = nullptr;
+        if (previous == nullptr)
+            head = nullptr;
+        else
+            previous->next = nullptr;
         Object temp = current->data;
         delete current;
         return temp;
-
     }
 
-    Object get_head_data(){
+    Object get_head_data()
+    {
+        if (empty())
+            throw std::runtime_error("stack is empty");
         return head->data;
     }
 };
