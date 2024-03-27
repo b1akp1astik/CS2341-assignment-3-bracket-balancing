@@ -2,6 +2,7 @@
 #define CATCH_CONFIG_MAIN
 #include "catch2/catch.hpp"
 #include "DSList.h"
+#include "DSStack_list.h"
 
 // add includes
 
@@ -13,6 +14,7 @@ TEST_CASE("Check that DSList works", "[DSList]")
 
     // add test cases (create lists and specify what the expected output is)
 
+    // tests DSList
     REQUIRE(myStringList.empty());
     REQUIRE(myIntList.empty());
     REQUIRE(myStrings2.empty());
@@ -46,8 +48,25 @@ TEST_CASE("Check that DSList works", "[DSList]")
     newList.clear();
     REQUIRE(newList.empty());
     
+    // tests DSStack_list
+    DSStack_list<int> stack;
+    stack.push(1);
+    stack.push(3);
+    stack.push(6);
+    stack.push(8);
+    stack.push(2);
 
-
+    REQUIRE_FALSE(stack.empty());
+    REQUIRE(stack.top() == 2);
+    REQUIRE(stack.size() == 5);
+    REQUIRE(stack.pop() == 2);
+    REQUIRE(stack.pop() == 8);
+    REQUIRE(stack.pop() == 6);
+    REQUIRE_FALSE(stack.pop() == 1);
+    REQUIRE_FALSE(stack.top() == 3);
+    REQUIRE(stack.find(1) == 0);
+    stack.clear();
+    REQUIRE(stack.empty());
 
 
 

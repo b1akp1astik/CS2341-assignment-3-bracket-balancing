@@ -165,6 +165,10 @@ public:
         return temp;
 
     }
+
+    Object get_head_data(){
+        return head->data;
+    }
 };
 
 #endif
