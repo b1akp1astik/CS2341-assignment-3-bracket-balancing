@@ -1,0 +1,27 @@
+//comment for intital commit of git repository clone
+#include <iostream>
+#include <algorithm>
+#include <chrono>
+
+#include "DSList.h"
+#include "DSStack_array.h"
+
+using namespace std;
+
+// file names to check are passed on as command line arguments
+int main(int argc, char **argv)
+{
+    auto start = std::chrono::high_resolution_clock::now();
+
+    cout << "Checker not implemented!" << endl;
+
+    for (int i = 1; i < argc; ++i)
+        cout << argv[i] << " - unable to check (this took ... milliseconds)\n";
+
+    cout << "Checking all files took ... milliseconds" << endl;
+
+    // A return code != 0 tells the operating system that there is an issue.
+    return 1;
+}
+
+// in the terminal type `cd build` and then `./check_brackets test_data/*`

@@ -11,6 +11,8 @@ add_compile_options(-Wall -Wextra -pedantic)
 
 # Create the executable for sorting
 add_executable(check_brackets main.cpp)
+add_executable(check_brackets_list main_list.cpp)
+add_executable(check_brackets_array main_array.cpp)
 #add_executable(check_brackets_vector main_vector.cpp)
 
 set(CMAKE_VERBOSE_MAKEFILE OFF)
