@@ -11,6 +11,7 @@ class bracket_checker
 private:
 public:
     bracket_checker() {}
+    // TODO: improve algorith to check comments and other skippable brackets
 
     int check_with_list(std::string fileName)
     {
