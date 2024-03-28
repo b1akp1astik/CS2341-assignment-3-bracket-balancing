@@ -13,8 +13,8 @@ public:
     /// @brief default constructor
     DSStack_list<type>() {}
 
-    /// @brief is stack empty?
-    /// @return bool t/f
+    /// @brief is stack empty? O(1)
+    /// @return bool t if list empty, else f
     bool empty()
     {
         return stack.empty();
@@ -27,21 +27,22 @@ public:
         return stack.size();
     }
 
-    /// @brief return top elememt
+    /// @brief return value of top element O(1)
     /// @return data at top of stack
     type top()
     {
         return stack.get_head_data();
     }
 
-    /// @brief add element to top of stack
+    /// @brief add element to top of stack O(1)
     /// @param value what to add to stack
     void push(const type &value)
     {
         stack.push_front(value);
     }
 
-    /// @brief remove top element
+    /// @brief remove top element 0(1)
+    /// @return value held in top element
     type pop()
     {
         if (empty())

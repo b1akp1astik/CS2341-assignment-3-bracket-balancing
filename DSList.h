@@ -85,7 +85,8 @@ public:
         return size;
     }
 
-    // is the list empty?
+    /// @brief is the list empty? O(1)
+    /// @return bool t if list empty, else f
     bool empty()
     {
         return head == nullptr;
@@ -116,7 +117,8 @@ public:
         return -1;
     }
 
-    // insert at the beginning of the list (push_front).
+    /// @brief insert at the beginning of the list (push_front). O(1)
+    /// @param value to push to front of list
     void push_front(const Object &value)
     {
         Node *n = new Node(value, head);
@@ -144,7 +146,8 @@ public:
         current->next = n;
     }
 
-    // remove the first element(pop_front)
+    /// @brief remove the first element(pop_front) O(1)
+    /// @return value that was held in front node
     Object pop_front()
     {
         if (empty())
@@ -180,6 +183,8 @@ public:
         return temp;
     }
 
+    /// @brief getter for data in head O(1)
+    /// @return returns value of head data
     Object get_head_data()
     {
         if (empty())
