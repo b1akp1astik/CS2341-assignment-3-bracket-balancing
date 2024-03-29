@@ -77,19 +77,6 @@ public:
     {
         top_index = -1;
     }
-
-    /// @brief finds and returns index of given value, else returns -1 O(n)
-    /// @param value what to search for
-    /// @return index of found value or -1
-    int find(const type &value)
-    {
-        for (int i = top_index; i > -1; i--)
-        {
-            if (data[i] == value)
-                return i;
-        }
-        return -1;
-    }
 };
 
 #endif

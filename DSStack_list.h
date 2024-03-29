@@ -58,14 +58,6 @@ public:
     {
         stack.clear();
     }
-
-    /// @brief finds and returns index of given value, else returns -1
-    /// @param value what to search for
-    /// @return index of found value or -1
-    size_t find(const type &value)
-    {
-        return stack.find(value);
-    }
 };
 
 #endif
