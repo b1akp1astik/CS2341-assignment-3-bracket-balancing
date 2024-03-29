@@ -8,7 +8,7 @@ Used free extension: [ ] 24 hrs or [ ] 48 hrs
 
 [x] Early submission (48 hrs)
 
-[x] Bonus work. Describe: +2: Checks for comments, strings, and chars.
+[x] Bonus work. Describe: +2: Checks for comments, strings, and chars, +2: check clang source code, +3: function call stack implementation
 
 Place [x] for what applies.
 
@@ -20,7 +20,7 @@ Place [x] for what applies.
 
 2. Discuss the difference in memory usage based on **your** implementation.
 
-   > The only use of the heap and dynamic memory in my implementation is present in the DSList class. The implementations for both the array stack and dslist stack and the bracket checker and main for each are otherwise identical. My array has a limit of 9999 items on the stack and that memory is stored on the function call stack. My DSlist properly incorporates the rule of 3 including proper destructor functions and deletes for nodes, all my other classes do not use the rule of three and use default deletes due to not using dynamic memory.
+   > The only use of the heap and dynamic memory in my implementation is present in the DSList class. The implementations for both the array stack and dslist stack and the bracket checker and main for each are otherwise identical. My array has a limit of 9999 items on the stack and that memory is stored on the function call stack. My DSlist properly incorporates the rule of 3 including proper destructor functions and deletes for nodes, all my other classes do not use the rule of three and use default deletes due to not using dynamic memory. My array stack also has a fixed memory size of 9999 elements which may be unnecessarily large depending on the data being analyzed while my list stack has a dynamic size that will always be as large or small as necessary. The other difference is the array is stored in contiguous memory locations on the stack versus a list which is stored in non contiguous memory locations on the heap.
 
 3. Which version would you use in practice. Why?
 
@@ -77,4 +77,5 @@ Checking all files took 76.4812 milliseconds
 5. Did you attempt any bonuses? If so, please give a brief description of what you did.
 
    > Yes, my algorithm checks for comments and string and char defenitions. If a // is found the rest of line is ignored. if a ", ' , or /* is found it ignores all until finding the corresponding closing ", ', or */.
-
+   I created a recursive function call stack version of algorithm in main_recursive.
+   I checked the clang source code using a directory iterator in main_clang with both my array stack and list stack. Checking all files with list stack took 248.75 milliseconds. Checking all files with array stack took 277.79 milliseconds
