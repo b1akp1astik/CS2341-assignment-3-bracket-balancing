@@ -4,8 +4,6 @@
 #include <algorithm>
 #include <chrono>
 
-#include "DSList.h"
-#include "DSStack_array.h"
 #include "bracket_checker.h"
 
 using namespace std;
@@ -44,11 +42,11 @@ int main(int argc, char **argv)
         time = time2 - time1;
         if (checkValue == 0)
         {
-            std::cout << argv[i] << "Check successful (this took " << time.count() * 1000 << " milliseconds)\n";
+            std::cout << argv[i] << " Check successful (this took " << time.count() * 1000 << " milliseconds)\n";
         }
         else
         {
-            std::cout << argv[i] << "Check failed (this took " << time.count() * 1000 << " milliseconds)\n";
+            std::cout << argv[i] << " Check failed (this took " << time.count() * 1000 << " milliseconds)\n";
         }
     }
 
