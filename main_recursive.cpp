@@ -12,12 +12,13 @@ int main(int argc, char **argv)
 {
     bracket_checker check;
 
-    if(argc < 2){
+    if (argc < 2)
+    {
         return 1;
     }
     for (int i = 1; i < argc; ++i)
     {
-    check.check_with_callStack(argv[i]);
+        check.check_with_callStack(argv[i]);
     }
 
     // A return code != 0 tells the operating system that there is an issue.
