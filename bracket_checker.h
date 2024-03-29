@@ -238,117 +238,88 @@ public:
         }
     }
 
-//TODO: finish this function
-    // int check_with_callStack(std::string fileName){
-    //     std::ifstream in;
-    //     in.open(fileName);
-    //     if (!in.is_open())
-    //     {
-    //         throw std::runtime_error("Error reading file");
-    //     }
+    // TODO: finish this function
+    int check_with_callStack(std::string fileName)
+    {
+        std::ifstream in;
+        in.open(fileName);
+        if (!in.is_open())
+        {
+            throw std::runtime_error("Error reading file");
+        }
 
-    //     char ch;
-    //     char prev;
-    //     size_t line = 1;
-    //     bool ignore = false;
-    //     while (in.get(ch))
-    //     {checker(ch, prev, line, ignore);
-    //     prev = ch;}
-    // }
+        char ch;
+        size_t line = 1;
+        std::cout << "Checking "
+                  << "<" << fileName << ">\n";
+        while (in.get(ch))
+        {
+            if (ch == '\n')
+                line++;
+            if (ch == '{' || ch == '(' || ch == '[')
+            {
+                if (!checker(ch, in, line))
+                {
+                    return 1;
+                }
+            }
+            else if (ch == '}' || ch == ']' || ch == ')')
+            {
+                std::cout << "<" << fileName << ">: Unexpected '" << ch << "' at line " << line << "\n";
+                return 1;
+            }
+        }
+        std::cout << "<" << fileName << ">: OK\n";
+        return 0;
+    }
 
-    // int checker(char current, char prev, size_t line, bool ignore) // todo copy list algorithm here
-    // {
-    //         if (ch == '/')
-    //         {
-    //             in.get(ch);
-    //             if (ch == '/')
-    //             {
-    //                 in.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-    //                 line++;
-    //                 continue;
-    //             }
-    //             else if (ch == '*')
-    //             {
-    //                 stack.push(s + ch);
-    //                 lineStack.push(line);
-    //                 char prev = ch;
-    //                 while (in.get(ch))
-    //                 {
-    //                     if (ch == '/' && prev == '*')
-    //                     {
-    //                         stack.pop();
-    //                         lineStack.pop();
-    //                         break;
-    //                     }
-    //                     if (ch == '\n')
-    //                     {
-    //                         line++;
-    //                     }
-    //                     prev = ch;
-    //                 }
-    //             }
-    //         }
+    bool checker(char prev_open, std::ifstream &file, size_t &line) // todo copy list algorithm here
+    {
+        char matching;
+        switch (prev_open)
+        {
+        case '{':
+        {
+            matching = '}';
+            break;
+        }
+        case '[':
+        {
+            matching = ']';
+            break;
+        }
+        case '(':
+        {
+            matching = ')';
+            break;
+        }
+        }
+        char ch;
+        while (file.get(ch))
+        {
+            if (ch == '\n')
+                line++;
+            if (ch == '{' || ch == '(' || ch == '[')
+            {
+                if (!checker(ch, file, line))
+                {
+                    return false;
+                }
+            }
+            else if (ch == '}' || ch == ']' || ch == ')')
+            {
+                if (ch == matching)
+                {
+                    return true;
+                }
+                std::cout << "Bracket mismatch detected for '" << ch << "' in line number " << line << "\n";
+                return false;
+            }
+        }
 
-    //         else if (ch == '(' || ch == '{' || ch == '[' || ch == '"' || ch == '\'')
-    //         {
-    //             stack.push(s);
-    //             lineStack.push(line);
-    //             if (ch == '"' || ch == '\'')
-    //             {
-    //                 char prev = ch;
-    //                 while (in.get(ch))
-    //                 {
-    //                     if (ch == stack.top()[0] && prev != '\\')
-    //                     {
-    //                         stack.pop();
-    //                         lineStack.pop();
-    //                         break;
-    //                     }
-    //                     if (ch == '\n')
-    //                     {
-    //                         line++;
-    //                     }
-    //                     prev = ch;
-    //                 }
-    //             }
-    //         }
-    //         else if (ch == ')' || ch == '}' || ch == ']')
-    //         {
-    //             if (stack.empty())
-    //             {
-    //                 // Handle mismatched closing bracket
-    //                 std::cout << "<" << fileName << ">: Unexpected '" << ch << "' at line " << line << "\n";
-    //                 return 1;
-    //             }
-    //             std::string top = stack.pop();
-    //             size_t topLine = lineStack.pop();
-    //             if ((ch == ')' && top != "(") || (ch == '}' && top != "{") || (ch == ']' && top != "["))
-    //             {
-    //                 // Handle mismatched closing bracket
-    //                 std::cout << "<" << fileName << ">: Bracket mismatch detected for '" << top << "' in line number " << topLine << "\n";
-    //                 return 1;
-    //             }
-    //         }
-    //         else if (ch == '\n')
-    //         {
-    //             line++;
-    //         }
-    //     }
-    //     in.close();
-
-    //     if (stack.empty())
-    //     {
-    //         std::cout << "<" << fileName << ">: OK\n";
-    //         return 0;
-    //     }
-    //     else
-    //     {
-    //         std::cout << "<" << fileName
-    //                   << ">: Bracket mismatch detected for "
-    //                   << stack.pop() << " in line number " << lineStack.pop() << "\n";
-    //         return 1;
-    //     }
-    // }
+        std::cout << "Bracket mismatch detected for '" << ch << "' in line number " << line << "\n";
+        return false;
+    }
 };
 
 #endif
