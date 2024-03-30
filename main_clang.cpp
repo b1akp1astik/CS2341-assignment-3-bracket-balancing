@@ -20,6 +20,7 @@ int main(int argc, char **argv)
     bracket_checker check;
     std::filesystem::path directory(argv[1]);
     auto start = std::chrono::high_resolution_clock::now();
+    // iterate through entire directory recursively to check each files brackets
     for (const auto &entry : std::filesystem::recursive_directory_iterator(directory))
     {
         // check if entry.path() is a file
@@ -33,6 +34,7 @@ int main(int argc, char **argv)
     std::cout << "Checking all files with array stack took " << time.count() * 1000 << " milliseconds" << endl;
 
     auto start2 = std::chrono::high_resolution_clock::now();
+    // iterate through entire directory recursively to check each files brackets
     for (const auto &entry : std::filesystem::recursive_directory_iterator(directory))
     {
         // check if entry.path() is a file

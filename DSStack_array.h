@@ -1,4 +1,3 @@
-// Implement a stack based on an array.
 #ifndef DSStack_array_H
 #define DSStack_array_H
 

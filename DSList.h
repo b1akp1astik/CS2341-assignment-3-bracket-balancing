@@ -4,8 +4,6 @@
 /**
  * @brief Singly-linked list that uses positions and has a stack interface
  *
- * Implement all described functions and provide a test program using CATCH2
- *
  * @tparam Object
  */
 template <typename Object>
@@ -29,7 +27,6 @@ private:
     Node *head;
 
 public:
-    // You need to implement at least:
     // Default constructor
     DSList<Object>()
         : head{nullptr} {}

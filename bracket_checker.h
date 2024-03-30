@@ -10,6 +10,7 @@ class bracket_checker
 {
 private:
 public:
+    /// @brief default constructor
     bracket_checker() {}
 
     /// @brief uses a list stack data structure to check for balanced brackets O(n)
@@ -238,7 +239,6 @@ public:
         }
     }
 
-    // TODO: finish this function
     int check_with_callStack(std::string fileName)
     {
         std::ifstream in;
@@ -250,15 +250,60 @@ public:
 
         char ch;
         size_t line = 1;
+        size_t bracketLine;
         std::cout << "Checking "
                   << "<" << fileName << ">\n";
         while (in.get(ch))
-        {
+        {   
+            // check for comments
+            if (ch == '/')
+            {
+                in.get(ch);
+                if (ch == '/')
+                {
+                    in.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+                    line++;
+                    continue;
+                }
+                else if (ch == '*')
+                {
+                    char prev = ch;
+                    while (in.get(ch))
+                    {
+                        if (ch == '/' && prev == '*')
+                        {
+                            break;
+                        }
+                        if (ch == '\n')
+                        {
+                            line++;
+                        }
+                        prev = ch;
+                    }
+                }
+            }
+            if (ch == '"' || ch == '\'')
+                {
+                    char prev = ch;
+                    while (in.get(ch))
+                    {
+                        if ((ch == '"' || ch == '\'') && prev != '\\')
+                        {
+                            break;
+                        }
+                        if (ch == '\n')
+                        {
+                            line++;
+                        }
+                        prev = ch;
+                    }
+                }
             if (ch == '\n')
                 line++;
             if (ch == '{' || ch == '(' || ch == '[')
             {
-                if (!checker(ch, in, line))
+                bracketLine = line;
+                if (!checker(ch, in, line, bracketLine))
                 {
                     return 1;
                 }
@@ -273,7 +318,7 @@ public:
         return 0;
     }
 
-    bool checker(char prev_open, std::ifstream &file, size_t &line) // todo copy list algorithm here
+    bool checker(char prev_open, std::ifstream &file, size_t &line, size_t &bracketLine)
     {
         char matching;
         switch (prev_open)
@@ -297,11 +342,55 @@ public:
         char ch;
         while (file.get(ch))
         {
+            // check for comments
+            if (ch == '/')
+            {
+                file.get(ch);
+                if (ch == '/')
+                {
+                    file.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+                    line++;
+                    continue;
+                }
+                else if (ch == '*')
+                {
+                    char prev = ch;
+                    while (file.get(ch))
+                    {
+                        if (ch == '/' && prev == '*')
+                        {
+                            break;
+                        }
+                        if (ch == '\n')
+                        {
+                            line++;
+                        }
+                        prev = ch;
+                    }
+                }
+            }
+            if (ch == '"' || ch == '\'')
+                {
+                    char prev = ch;
+                    while (file.get(ch))
+                    {
+                        if ((ch == '"' || ch == '\'') && prev != '\\')
+                        {
+                            break;
+                        }
+                        if (ch == '\n')
+                        {
+                            line++;
+                        }
+                        prev = ch;
+                    }
+                }
             if (ch == '\n')
                 line++;
             if (ch == '{' || ch == '(' || ch == '[')
-            {
-                if (!checker(ch, file, line))
+            {   
+                size_t thisBracketLine = line;
+                if (!checker(ch, file, line, thisBracketLine))
                 {
                     return false;
                 }
@@ -312,12 +401,12 @@ public:
                 {
                     return true;
                 }
-                std::cout << "Bracket mismatch detected for '" << ch << "' in line number " << line << "\n";
+                std::cout << "Bracket mismatch detected for '" << prev_open << "' in line number " << bracketLine << "\n";
                 return false;
             }
         }
 
-        std::cout << "Bracket mismatch detected for '" << ch << "' in line number " << line << "\n";
+        std::cout << "Bracket mismatch detected for '" << prev_open << "' in line number " << bracketLine << "\n";
         return false;
     }
 };

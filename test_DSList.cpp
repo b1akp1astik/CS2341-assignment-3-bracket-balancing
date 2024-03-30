@@ -4,15 +4,11 @@
 #include "DSList.h"
 #include "DSStack_list.h"
 
-// add includes
-
 TEST_CASE("Check that DSList works", "[DSList]")
 {
     DSList<std::string> myStringList;
     DSList<int> myIntList;
     DSList<char> myCharList;
-
-    // add test cases (create lists and specify what the expected output is)
 
     // tests DSList
     SECTION("testing empty returns true")

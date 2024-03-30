@@ -3,17 +3,12 @@
 #include "catch2/catch.hpp"
 #include "DSStack_array.h"
 
-// add includes
-
 TEST_CASE("Check that DSStack_array works", "[DSStack_array]")
 {
-    // add test cases (create lists and specify what the expected output is)
-    // remove stack.find tests. only test DSLIST functions
 
     DSStack_array<std::string> myStringStack;
     DSStack_array<int> myIntStack;
 
-    // add sections for each major function. Have around 3 tests per function
     SECTION("testing empty returns true")
     {
         REQUIRE(myIntStack.empty());
