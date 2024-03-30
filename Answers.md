@@ -2,7 +2,7 @@
 
 **Complete this document, commit your changes to Github and submit the repository URL to Canvas.** Keep your answers short and precise.
 
-Your Name:
+Your Name: Harley Gribble
 
 Used free extension: [ ] 24 hrs or [ ] 48 hrs
 
@@ -24,7 +24,7 @@ Place [x] for what applies.
 
 3. Which version would you use in practice. Why?
 
-   > My array stack operates faster so it would be the default choice but if I expected to need more than 9999 items in my stack I would have to use the list stack.
+   > My array stack operates faster with less nested brackets so it would be the default choice but if I expected to need more than 9999 items or a lot of nested brackets in my stack I would have to use the list stack. If memoery was an issue the 9999 element array could be seen as an issue that may need to be considered as well.
 
 4. Make sure that your stack implementations does not have memory leaks.
 
@@ -76,6 +76,6 @@ Checking all files took 76.4812 milliseconds
 
 5. Did you attempt any bonuses? If so, please give a brief description of what you did.
 
-   > Yes, my algorithm checks for comments and string and char defenitions. If a // is found the rest of line is ignored. if a ", ' , or /* is found it ignores all until finding the corresponding closing ", ', or */.
+   > Yes, my algorithms check for comments and string and char defenitions. If a // is found the rest of line is ignored. if a ", ' , or /* is found it ignores all until finding the corresponding closing ", ', or */.
    I created a recursive function call stack version of algorithm in main_recursive.
-   I checked the clang source code using a directory iterator in main_clang with both my array stack and list stack. Checking all files with list stack took 248.75 milliseconds. Checking all files with array stack took 277.79 milliseconds
+   I checked the clang source code using a directory iterator in main_clang with both my array stack and list stack. Checking all files with list stack took 248.75 milliseconds. Checking all files with array stack took 277.79 milliseconds. This shows that with larger amounts of data and more nested brackets my list stack becomes faster than my array, which tested faster in the assigned files.

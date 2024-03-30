@@ -69,6 +69,7 @@ public:
             {
                 stack.push(s);
                 lineStack.push(line);
+                // check for strings and chars
                 if (ch == '"' || ch == '\'')
                 {
                     char prev = ch;
@@ -182,6 +183,7 @@ public:
             {
                 stack.push(s);
                 lineStack.push(line);
+                // check for strings
                 if (ch == '"' || ch == '\'')
                 {
                     char prev = ch;
@@ -233,8 +235,8 @@ public:
         else
         {
             std::cout << "<" << fileName
-                      << ">: Bracket mismatch detected for "
-                      << stack.pop() << " in line number " << lineStack.pop() << "\n";
+                      << ">: Unclosed "
+                      << stack.pop() << " at line number " << lineStack.pop() << "\n";
             return 1;
         }
     }
@@ -254,7 +256,7 @@ public:
         std::cout << "Checking "
                   << "<" << fileName << ">\n";
         while (in.get(ch))
-        {   
+        {
             // check for comments
             if (ch == '/')
             {
@@ -282,22 +284,23 @@ public:
                     }
                 }
             }
+            // check for strings and chars
             if (ch == '"' || ch == '\'')
+            {
+                char prev = ch;
+                while (in.get(ch))
                 {
-                    char prev = ch;
-                    while (in.get(ch))
+                    if ((ch == '"' || ch == '\'') && prev != '\\')
                     {
-                        if ((ch == '"' || ch == '\'') && prev != '\\')
-                        {
-                            break;
-                        }
-                        if (ch == '\n')
-                        {
-                            line++;
-                        }
-                        prev = ch;
+                        break;
                     }
+                    if (ch == '\n')
+                    {
+                        line++;
+                    }
+                    prev = ch;
                 }
+            }
             if (ch == '\n')
                 line++;
             if (ch == '{' || ch == '(' || ch == '[')
@@ -369,26 +372,27 @@ public:
                     }
                 }
             }
+            // check for strings and chars
             if (ch == '"' || ch == '\'')
+            {
+                char prev = ch;
+                while (file.get(ch))
                 {
-                    char prev = ch;
-                    while (file.get(ch))
+                    if ((ch == '"' || ch == '\'') && prev != '\\')
                     {
-                        if ((ch == '"' || ch == '\'') && prev != '\\')
-                        {
-                            break;
-                        }
-                        if (ch == '\n')
-                        {
-                            line++;
-                        }
-                        prev = ch;
+                        break;
                     }
+                    if (ch == '\n')
+                    {
+                        line++;
+                    }
+                    prev = ch;
                 }
+            }
             if (ch == '\n')
                 line++;
             if (ch == '{' || ch == '(' || ch == '[')
-            {   
+            {
                 size_t thisBracketLine = line;
                 if (!checker(ch, file, line, thisBracketLine))
                 {
@@ -405,8 +409,8 @@ public:
                 return false;
             }
         }
-
-        std::cout << "Bracket mismatch detected for '" << prev_open << "' in line number " << bracketLine << "\n";
+        std::cout << "Unclosed "
+                  << prev_open << " at line number " << bracketLine << "\n";
         return false;
     }
 };
