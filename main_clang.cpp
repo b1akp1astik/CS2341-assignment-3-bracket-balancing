@@ -45,8 +45,18 @@ int main(int argc, char **argv)
     }
     auto end2 = std::chrono::high_resolution_clock::now();
     std::chrono::duration<double> time2 = end2 - start2;
-    std::cout << "Checking all files with list stack took " << time2.count() * 1000 << " milliseconds" << endl;
-
+    std::cout << "Checking all files with list stack took " << time2.count() * 1000 << " milliseconds\n" << endl;
+    if(time2 > time){
+    std::chrono::duration<double> time3 = time2 - time;
+    std::cout << "The array stack was faster\n";
+    std::cout << "Timing difference between data structures is " << time3.count() * 1000 << " milliseconds" << endl;
+    }
+    else{
+    std::chrono::duration<double> time3 = time - time2;
+    std::cout << "The list stack was faster\n";
+    std::cout << "Timing difference between data structures is " << time3.count() * 1000 << " milliseconds" << endl;
+    }
+    std::cout << "Array: " << time.count()*1000 << " ms\n" << "List: " << time2.count()*1000 << " ms\n";
     return 0;
 }
 
