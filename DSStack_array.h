@@ -53,7 +53,7 @@ public:
     void push(const type &value)
     {
         if (!full())
-        {   
+        {
             data[++top_index] = value;
             sizeOf = top_index + 1;
         }
