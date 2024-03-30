@@ -53,8 +53,9 @@ public:
     void push(const type &value)
     {
         if (!full())
-        {
+        {   
             data[++top_index] = value;
+            sizeOf = top_index + 1;
         }
         else
         {
@@ -69,6 +70,7 @@ public:
             throw std::runtime_error("Stack empty");
         type tmp = top();
         --top_index;
+        sizeOf = top_index + 1;
         return tmp;
     }
 
@@ -76,6 +78,7 @@ public:
     void clear()
     {
         top_index = -1;
+        sizeOf = top_index + 1;
     }
 };
 
