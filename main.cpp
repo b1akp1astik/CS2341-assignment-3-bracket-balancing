@@ -11,7 +11,6 @@ using namespace std;
 // file names to check are passed on as command line arguments
 int main(int argc, char **argv)
 {
-    auto start = std::chrono::high_resolution_clock::now();
 
     cout << "Checker not implemented!" << endl;
 
