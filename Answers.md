@@ -78,4 +78,4 @@ Checking all files took 76.4812 milliseconds
 
    > Yes, my algorithms check for comments and string and char defenitions. If a // is found the rest of line is ignored. if a ", ' , or /* is found it ignores all until finding the corresponding closing ", ', or */.
    I created a recursive function call stack version of algorithm in main_recursive.
-   I checked the clang source code using a directory iterator in main_clang with both my array stack and list stack. Checking all files with list stack took 897.21 milliseconds. Checking all files with array stack took 980.62 milliseconds. This shows that with larger amounts of data and more nested brackets my list stack becomes faster than my array, which tested faster in the assigned files.
+   I checked the clang source code using a directory iterator in main_clang with both my array stack and list stack. Checking all files with list stack took 892.70 milliseconds. Checking all files with array stack took 976.47 milliseconds. The difference was 83.77 ms. This shows that with larger amounts of data and more nested brackets my list stack becomes faster than my array, which tested faster on the test_data files.
